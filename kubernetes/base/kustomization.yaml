@@ -1,0 +1,23 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: konnect
+
+resources:
+  - namespace.yaml
+  - backend-deployment.yaml
+  - configmap.yaml
+  - secrets.yaml
+  - ingress.yaml
+  - hpa.yaml
+  - pdb.yaml
+
+commonLabels:
+  app.kubernetes.io/name: konnect
+  app.kubernetes.io/managed-by: kustomize
+
+images:
+  - name: konnect-backend
+    newName: your-registry/konnect-backend
+    newTag: latest
+

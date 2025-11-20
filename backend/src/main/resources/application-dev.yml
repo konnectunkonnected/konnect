@@ -1,0 +1,108 @@
+# Development Configuration for Konnect Backend
+spring:
+  config:
+    activate:
+      on-profile: dev
+  
+  # Datasource
+  datasource:
+    url: jdbc:postgresql://localhost:5432/konnect_dev
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+    
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+  
+  # JPA
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: true
+  
+  # Flyway
+  flyway:
+    enabled: true
+  
+  # Redis
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: 
+      database: 0
+  
+  # Cache
+  cache:
+    type: redis
+  
+  # Mail (MailHog for testing)
+  mail:
+    host: localhost
+    port: 1025
+
+# Server
+server:
+  port: 8080
+
+# Management
+management:
+  server:
+    port: 9090
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+# JWT
+jwt:
+  secret: dev-secret-key-not-for-production-use-min-256-bits-long
+  expiration: 86400000 # 24 hours for development
+  refresh-expiration: 604800000 # 7 days
+
+# AWS (LocalStack for local development)
+aws:
+  s3:
+    access-key: test
+    secret-key: test
+    region: ap-southeast-1
+    bucket: konnect-dev
+    endpoint: http://localhost:4566 # LocalStack
+
+# CORS
+cors:
+  allowed-origins: http://localhost:5173,http://localhost:3000,http://localhost:19006
+  allowed-methods: GET,POST,PUT,DELETE,OPTIONS
+  allowed-headers: "*"
+  allow-credentials: true
+  max-age: 3600
+
+# Logging
+logging:
+  level:
+    root: INFO
+    sg.konnect: DEBUG
+    org.springframework.web: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+
+# Swagger
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+# Sentry
+sentry:
+  dsn: 
+  environment: development
+  traces-sample-rate: 1.0
+  enable-tracing: true
+

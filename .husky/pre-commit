@@ -1,0 +1,24 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+echo "🔍 Running pre-commit checks..."
+
+# Run lint-staged for staged files
+npx lint-staged
+
+# Run backend tests if Java files changed
+if git diff --cached --name-only | grep -q "backend/src/.*\.java$"; then
+  echo "📝 Java files detected, running backend tests..."
+  cd backend && mvn test -DskipTests=false || exit 1
+  cd ..
+fi
+
+# Run frontend tests if TypeScript/React files changed
+if git diff --cached --name-only | grep -q "web/src/.*\.\(ts\|tsx\)$"; then
+  echo "⚛️  Frontend files detected, running frontend tests..."
+  cd web && npm test -- --run || exit 1
+  cd ..
+fi
+
+echo "✅ Pre-commit checks passed!"
+

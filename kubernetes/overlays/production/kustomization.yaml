@@ -1,0 +1,37 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: konnect-prod
+
+bases:
+  - ../../base
+
+nameSuffix: -prod
+
+commonLabels:
+  environment: production
+
+replicas:
+  - name: konnect-backend
+    count: 3
+
+images:
+  - name: konnect-backend
+    newTag: v1.0.0
+
+patchesStrategicMerge:
+  - deployment-patch.yaml
+  - hpa-patch.yaml
+
+configMapGenerator:
+  - name: konnect-config
+    behavior: merge
+    literals:
+      - environment=production
+      - log-level=WARN
+      - cors-origins=https://konnect.sg,https://www.konnect.sg,https://app.konnect.sg
+
+resources:
+  - resource-quotas.yaml
+  - network-policy.yaml
+

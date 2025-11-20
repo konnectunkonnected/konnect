@@ -9,7 +9,7 @@
   "devDependencies": {
     "@playwright/test": "^1.56.1",
     "husky": "^8.0.3",
-    "lint-staged": "^15.2.0"
+    "lint-staged": "^16.2.7"
   },
   "lint-staged": {
     "web/src/**/*.{ts,tsx}": [

@@ -107,7 +107,7 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Setup Java for backend
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           java-version: '17'
           distribution: 'temurin'
